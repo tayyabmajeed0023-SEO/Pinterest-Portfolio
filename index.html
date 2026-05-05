@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tayyab Majeed | Pinterest Marketing & Blogging Specialist</title>
+<meta name="description" content="Tayyab Majeed — Pinterest Marketing & Blogging Specialist helping creators and brands grow blog traffic, affiliate revenue, and passive income through viral pin strategies, Pinterest SEO, and content-driven blogging systems." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<style>
+:root{
+  --bg:#05100a;--card:#0c1f14;--card-2:#102a1b;
+  --primary:#22ff88;--accent:#0fcf6a;
+  --text:#e8ffee;--text-muted:#8aa896;--border:rgba(34,255,136,0.18);
+  --glow:0 0 40px rgba(34,255,136,0.28);
+  --display:'Space Grotesk',sans-serif;--body:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --sidebar-w:280px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(rgba(34,255,136,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(34,255,136,0.04) 1px,transparent 1px);background-size:50px 50px;z-index:-2;}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(100px);z-index:-1;opacity:0.35;animation:float 20s ease-in-out infinite;}
+.bg-orb.one{width:500px;height:500px;background:var(--primary);top:-100px;left:-100px;}
+.bg-orb.two{width:400px;height:400px;background:var(--accent);bottom:-50px;right:-50px;animation-delay:-10s;}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(40px,-40px) scale(1.1);}}
+
+.loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.6s,visibility 0.6s;}
+.loader.hide{opacity:0;visibility:hidden;}
+.loader-logo{font-family:var(--display);font-size:4rem;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:20px;}
+.loader-text{color:var(--text-muted);font-family:var(--mono);font-size:0.9rem;letter-spacing:2px;}
+.loader-bar{width:200px;height:2px;background:var(--card);margin-top:20px;border-radius:2px;overflow:hidden;}
+.loader-bar::after{content:'';display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--primary),var(--accent));animation:loadBar 1.5s ease-in-out infinite;}
+@keyframes loadBar{0%{transform:translateX(-100%);}100%{transform:translateX(300%);}}
+
+.sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:rgba(8,18,12,0.88);backdrop-filter:blur(20px);border-right:1px solid var(--border);z-index:100;padding:35px 25px;display:flex;flex-direction:column;overflow-y:auto;transition:transform 0.3s;}
+.sidebar::-webkit-scrollbar{width:5px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--primary);border-radius:5px;}
+.sidebar-profile{text-align:center;padding-bottom:25px;border-bottom:1px solid var(--border);margin-bottom:25px;}
+.sidebar-avatar{width:90px;height:90px;margin:0 auto 18px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:2rem;color:#04140a;box-shadow:var(--glow);position:relative;}
+.sidebar-avatar::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--primary);opacity:0.3;animation:ringPulse 2s ease-in-out infinite;}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:0.3;}50%{transform:scale(1.08);opacity:0;}}
+.sidebar-name{font-family:var(--display);font-size:1.25rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+.sidebar-role{font-size:0.78rem;color:var(--text-muted);font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;}
+.sidebar-status{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:rgba(34,255,136,0.12);border:1px solid rgba(34,255,136,0.35);padding:5px 12px;border-radius:50px;font-size:0.72rem;color:#22ff88;font-weight:500;}
+.status-dot{width:7px;height:7px;background:#22ff88;border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,255,136,0.7);}50%{box-shadow:0 0 0 8px rgba(34,255,136,0);}}
+.sidebar-nav{display:flex;flex-direction:column;gap:6px;flex:1;}
+.sidebar-nav a{display:flex;align-items:center;gap:12px;padding:11px 16px;color:var(--text-muted);text-decoration:none;border-radius:10px;font-size:0.9rem;font-weight:500;transition:all 0.3s;border:1px solid transparent;}
+.sidebar-nav a i{font-size:0.95rem;width:20px;text-align:center;color:var(--primary);opacity:0.7;transition:all 0.3s;}
+.sidebar-nav a:hover,.sidebar-nav a.active{background:rgba(34,255,136,0.08);color:var(--text);border-color:var(--border);transform:translateX(4px);}
+.sidebar-nav a:hover i,.sidebar-nav a.active i{opacity:1;color:var(--primary);}
+.sidebar-footer{padding-top:20px;border-top:1px solid var(--border);margin-top:20px;}
+.sidebar-contact{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:0.75rem;color:var(--text-muted);}
+.sidebar-contact i{color:var(--primary);width:16px;}
+.menu-toggle{display:none;position:fixed;top:18px;left:18px;width:44px;height:44px;background:var(--card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:1.2rem;cursor:pointer;z-index:101;align-items:center;justify-content:center;}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99;}
+
+.main{margin-left:var(--sidebar-w);min-height:100vh;}
+section{padding:90px 6% 70px;position:relative;}
+.section-tag{display:inline-block;font-family:var(--mono);font-size:0.8rem;color:var(--primary);letter-spacing:3px;text-transform:uppercase;margin-bottom:15px;padding:6px 16px;border:1px solid var(--border);border-radius:50px;background:rgba(34,255,136,0.06);}
+.section-title{font-family:var(--display);font-size:clamp(2rem,5vw,3.5rem);font-weight:700;margin-bottom:30px;line-height:1.1;}
+.section-title span{background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+#home{min-height:100vh;display:flex;align-items:center;padding-top:60px;padding-bottom:60px;}
+.hero-greeting{font-family:var(--mono);color:var(--primary);font-size:1rem;margin-bottom:20px;letter-spacing:2px;}
+.hero-name{font-family:var(--display);font-size:clamp(2.8rem,7vw,6rem);font-weight:700;line-height:0.95;margin-bottom:25px;background:linear-gradient(135deg,#fff 30%,var(--primary) 70%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-roles{font-family:var(--display);font-size:clamp(1.2rem,2.5vw,1.8rem);font-weight:500;color:var(--text);margin-bottom:25px;}
+.role-text{background:linear-gradient(90deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.hero-desc{font-size:1.05rem;color:var(--text-muted);max-width:650px;margin-bottom:35px;line-height:1.8;}
+.hero-desc strong{color:var(--text);font-weight:600;}
+.hero-buttons{display:flex;gap:15px;flex-wrap:wrap;}
+.btn{padding:13px 28px;border-radius:50px;font-family:var(--display);font-weight:600;font-size:0.92rem;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:all 0.3s;cursor:pointer;border:none;}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#04140a;box-shadow:var(--glow);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(34,255,136,0.45);}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn-outline:hover{border-color:var(--primary);color:var(--primary);}
+
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center;}
+.about-text p{color:var(--text-muted);margin-bottom:18px;font-size:1rem;line-height:1.85;}
+.about-text strong{color:var(--text);font-weight:600;}
+.about-info{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px;}
+.about-info-item{background:var(--card);border:1px solid var(--border);padding:18px;border-radius:14px;}
+.about-info-item h5{font-family:var(--mono);font-size:0.7rem;color:var(--primary);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;}
+.about-info-item p{color:var(--text);font-weight:500;margin:0;font-size:0.88rem;word-break:break-all;}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+.stat-card{background:var(--card);border:1px solid var(--border);padding:28px 20px;border-radius:18px;text-align:center;position:relative;overflow:hidden;transition:all 0.3s;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));}
+.stat-card:hover{transform:translateY(-5px);border-color:var(--primary);}
+.stat-num{font-family:var(--display);font-size:2.6rem;font-weight:700;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;}
+.stat-label{color:var(--text-muted);font-size:0.85rem;margin-top:8px;}
+
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:40px;}
+.skills-col h3{font-family:var(--display);font-size:1.3rem;margin-bottom:22px;color:var(--text);display:flex;align-items:center;gap:12px;}
+.skills-col h3 i{color:var(--primary);}
+.skill-item{margin-bottom:20px;}
+.skill-head{display:flex;justify-content:space-between;margin-bottom:8px;}
+.skill-name{font-weight:500;color:var(--text);font-size:0.95rem;}
+.skill-pct{font-family:var(--mono);color:var(--primary);font-size:0.85rem;}
+.skill-bar{height:6px;background:var(--card);border-radius:3px;overflow:hidden;}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:3px;width:0;transition:width 1.5s ease;}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:13px;}
+.tool-chip{background:var(--card);border:1px solid var(--border);padding:18px;border-radius:12px;text-align:center;font-size:0.88rem;font-weight:500;color:var(--text-muted);transition:all 0.3s;cursor:default;}
+.tool-chip:hover{border-color:var(--primary);color:var(--primary);background:rgba(34,255,136,0.06);transform:translateY(-3px);}
+.tool-chip i{display:block;font-size:1.4rem;margin-bottom:8px;color:var(--primary);}
+
+.timeline{position:relative;padding-left:40px;}
+.timeline::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--primary),var(--accent));}
+.exp-item{position:relative;margin-bottom:30px;background:var(--card);border:1px solid var(--border);padding:28px;border-radius:18px;transition:all 0.3s;}
+.exp-item:hover{border-color:var(--primary);transform:translateX(8px);}
+.exp-item::before{content:'';position:absolute;left:-33px;top:32px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--primary);box-shadow:var(--glow);}
+.exp-tag{display:inline-block;background:rgba(34,255,136,0.12);color:var(--primary);padding:4px 12px;border-radius:50px;font-size:0.72rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;}
+.exp-item h4{font-family:var(--display);font-size:1.2rem;margin-bottom:10px;color:var(--text);}
+.exp-item p{color:var(--text-muted);line-height:1.8;font-size:0.95rem;}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;}
+.service-card{background:var(--card);border:1px solid var(--border);padding:32px 26px;border-radius:20px;position:relative;overflow:hidden;transition:all 0.4s;}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(34,255,136,0.06),rgba(15,207,106,0.06));opacity:0;transition:opacity 0.3s;}
+.service-card:hover{transform:translateY(-8px);border-color:var(--primary);}
+.service-card:hover::before{opacity:1;}
+.service-icon{width:55px;height:55px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#04140a;margin-bottom:18px;position:relative;z-index:1;}
+.service-card h4{font-family:var(--display);font-size:1.2rem;margin-bottom:10px;color:var(--text);position:relative;z-index:1;}
+.service-card p{color:var(--text-muted);font-size:0.92rem;line-height:1.7;position:relative;z-index:1;}
+
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:25px;}
+.edu-card{background:var(--card);border:1px solid var(--border);padding:26px;border-radius:18px;display:flex;gap:18px;align-items:flex-start;transition:all 0.3s;}
+.edu-card:hover{border-color:var(--primary);}
+.edu-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#04140a;flex-shrink:0;}
+.edu-card h5{font-family:var(--mono);font-size:0.7rem;color:var(--primary);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.edu-card h4{font-family:var(--display);font-size:1.05rem;color:var(--text);}
+.cert-card{background:linear-gradient(135deg,rgba(34,255,136,0.08),rgba(15,207,106,0.08));border:1px solid var(--border);padding:32px;border-radius:18px;text-align:center;}
+.cert-card h4{font-family:var(--display);font-size:1.3rem;margin-bottom:12px;color:var(--text);}
+.cert-card p{color:var(--text-muted);max-width:700px;margin:0 auto;line-height:1.8;font-size:0.95rem;}
+
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-bottom:45px;}
+.contact-card{background:var(--card);border:1px solid var(--border);padding:32px 22px;border-radius:18px;text-align:center;transition:all 0.3s;text-decoration:none;}
+.contact-card:hover{transform:translateY(-5px);border-color:var(--primary);}
+.contact-icon{width:55px;height:55px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#04140a;margin:0 auto 16px;}
+.contact-card h5{font-family:var(--mono);font-size:0.72rem;color:var(--primary);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.contact-card p{color:var(--text);font-weight:500;font-size:0.9rem;word-break:break-all;}
+.cta-center{text-align:center;}
+
+footer{margin-left:var(--sidebar-w);padding:50px 6% 30px;border-top:1px solid var(--border);background:rgba(8,18,12,0.55);}
+.footer-content{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:30px;margin-bottom:30px;}
+.footer-brand{display:flex;align-items:center;gap:14px;}
+.footer-logo{width:50px;height:50px;background:linear-gradient(135deg,var(--primary),var(--accent));border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;color:#04140a;font-size:1.2rem;}
+.footer-brand-text h4{font-family:var(--display);color:var(--text);font-size:1.1rem;margin-bottom:3px;}
+.footer-brand-text p{color:var(--text-muted);font-size:0.82rem;font-family:var(--mono);letter-spacing:1px;}
+.footer-social{display:flex;gap:12px;flex-wrap:wrap;}
+.social-link{width:46px;height:46px;border-radius:12px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-muted);text-decoration:none;transition:all 0.3s;font-size:1rem;}
+.social-link:hover{background:linear-gradient(135deg,var(--primary),var(--accent));color:#04140a;transform:translateY(-3px);border-color:transparent;box-shadow:var(--glow);}
+.footer-bottom{text-align:center;padding-top:25px;border-top:1px solid var(--border);color:var(--text-muted);font-size:0.82rem;}
+.footer-bottom p{margin:4px 0;}
+.footer-bottom .made{font-family:var(--mono);font-size:0.72rem;margin-top:8px;}
+
+@media (max-width:1024px){:root{--sidebar-w:240px;}section{padding:80px 5% 60px;}}
+@media (max-width:768px){
+  .sidebar{transform:translateX(-100%);width:280px;}
+  .sidebar.open{transform:translateX(0);}
+  .sidebar-overlay.show{display:block;}
+  .menu-toggle{display:flex;}
+  .main{margin-left:0;}
+  footer{margin-left:0;}
+  section{padding:80px 5% 50px;}
+  #home{padding-top:80px;}
+  .about-grid{grid-template-columns:1fr;gap:35px;}
+  .about-info{grid-template-columns:1fr 1fr;}
+  .skills-grid{grid-template-columns:1fr;gap:25px;}
+  .edu-grid{grid-template-columns:1fr;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .hero-name{font-size:2.8rem;}
+  .timeline{padding-left:30px;}
+  .exp-item::before{left:-23px;}
+  .footer-content{flex-direction:column;text-align:center;}
+}
+@media (max-width:480px){
+  .about-info{grid-template-columns:1fr;}
+  .hero-buttons{flex-direction:column;width:100%;}
+  .btn{justify-content:center;width:100%;}
+}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-logo">TM.</div>
+  <div class="loader-text">LOADING PORTFOLIO...</div>
+  <div class="loader-bar"></div>
+</div>
+
+<div class="bg-grid"></div>
+<div class="bg-orb one"></div>
+<div class="bg-orb two"></div>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+  <i class="fas fa-bars"></i>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-profile">
+    <div class="sidebar-avatar">TM</div>
+    <h3 class="sidebar-name">Tayyab Majeed</h3>
+    <p class="sidebar-role">Pinterest & Blogging</p>
+    <div class="sidebar-status">
+      <span class="status-dot"></span>
+      Available for Work
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#home" class="active"><i class="fas fa-home"></i>Home</a>
+    <a href="#about"><i class="fas fa-user"></i>About</a>
+    <a href="#skills"><i class="fas fa-bolt"></i>Skills</a>
+    <a href="#experience"><i class="fas fa-briefcase"></i>Experience</a>
+    <a href="#services"><i class="fas fa-rocket"></i>Services</a>
+    <a href="#education"><i class="fas fa-graduation-cap"></i>Education</a>
+    <a href="#contact"><i class="fas fa-paper-plane"></i>Contact</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-contact">
+      <i class="fas fa-phone"></i>
+      <span>0304 218 6991</span>
+    </div>
+    <div class="sidebar-contact">
+      <i class="fas fa-map-marker-alt"></i>
+      <span>Pakistan 🇵🇰</span>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+
+<section id="home">
+  <div>
+    <p class="hero-greeting">Hello Folks, I'm</p>
+    <h1 class="hero-name">Tayyab Majeed</h1>
+    <div class="hero-roles">
+      I specialize in <span class="role-text">Pinterest Marketing & Blogging</span>
+    </div>
+    <p class="hero-desc">
+      A results-driven <strong>Pinterest Marketing & Blogging Specialist</strong> helping creators and brands
+      grow <strong>blog traffic</strong>, design <strong>viral pins</strong>,
+      build <strong>SEO-optimized blogs</strong>, and turn Pinterest into a
+      <strong>traffic and passive income machine</strong> — through proven content strategies and platform-native SEO.
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn btn-primary">
+        <i class="fas fa-paper-plane"></i> Hire Me Now
+      </a>
+      <a href="#services" class="btn btn-outline">
+        <i class="fas fa-rocket"></i> View Services
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <span class="section-tag">About Me</span>
+  <h2 class="section-title">Who <span>I Am</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm <strong>Tayyab Majeed</strong>, a passionate <strong>Pinterest Marketing & Blogging Specialist</strong>
+        helping creators, bloggers, and businesses scale their reach and revenue through Pinterest-driven
+        traffic and SEO-optimized blogging systems.
+      </p>
+      <p>
+        From building <strong>profitable niche blogs</strong> and writing
+        <strong>SEO-friendly content</strong> — keyword research, on-page SEO, internal linking, monetization —
+        to designing <strong>high-CTR Pinterest pins</strong> and running
+        <strong>Tailwind / scheduling automations</strong>, I combine creative strategy with proven
+        systems to deliver consistent, compounding traffic to blogs and affiliate offers.
+      </p>
+      <p>
+        My approach is rooted in data — I rely on tools like Pinterest Analytics, Google Analytics,
+        Ahrefs, and Tailwind to make every pin and every blog post count. Whether it's affiliate niches,
+        digital products, or AdSense blogs, I help brands turn Pinterest and blogging into
+        their highest-ROI marketing channels.
+      </p>
+      <div class="about-info">
+        <div class="about-info-item">
+          <h5>Location</h5>
+          <p>Pakistan 🇵🇰</p>
+        </div>
+        <div class="about-info-item">
+          <h5>WhatsApp</h5>
+          <p>+92 304 218 6991</p>
+        </div>
+        <div class="about-info-item">
+          <h5>Email</h5>
+          <p style="font-size:0.72rem;">tayyabmajeedtayyabmajeed@gmail.com</p>
+        </div>
+        <div class="about-info-item">
+          <h5>Status</h5>
+          <p>✦ Open to Work</p>
+        </div>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">10+</div><div class="stat-label">Automation Tools Mastered</div></div>
+      <div class="stat-card"><div class="stat-num">2+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-card"><div class="stat-num">8</div><div class="stat-label">Core Skills</div></div>
+      <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">Dedication</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <span class="section-tag">My Expertise</span>
+  <h2 class="section-title">Skills & <span>Proficiency</span></h2>
+  <div class="skills-grid">
+    <div class="skills-col">
+      <h3><i class="fab fa-pinterest"></i> Pinterest Marketing</h3>
+      <div class="skill-item"><div class="skill-head"><span class="skill-name">Pin Design (Canva / Photoshop)</span><span class="skill-pct">92%</span></div><div class="skill-bar"><div class="skill-fill" data-width="92"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span class="skill-name">Pinterest SEO & Keywords</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span class="skill-name">Idea Pins & Video Pins</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span class="skill-name">Tailwind & Scheduling</span><span class="skill-pct">87%</span></div><div class="skill-bar"><div class="skill-fill" data-width="87"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span class="skill-name">Affiliate & Blog Traffic Pins</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+    </div>
+    <div class="skills-col">
+      <h3><i class="fas fa-blog"></i> Blogging & SEO</h3>
+      <div class="skill-item"><div class="skill-head"><span class="skill-name">Niche & Keyword Research</span><span class="skill-pct">90%</span></div><div class="skill-bar"><div class="skill-fill" data-width="90"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span class="skill-name">SEO Content Writing</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span class="skill-name">On-Page & Technical SEO</span><span class="skill-pct">86%</span></div><div class="skill-bar"><div class="skill-fill" data-width="86"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span class="skill-name">WordPress Setup & Management</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" data-width="88"></div></div></div>
+      <div class="skill-item"><div class="skill-head"><span class="skill-name">Affiliate Marketing & AdSense</span><span class="skill-pct">87%</span></div><div class="skill-bar"><div class="skill-fill" data-width="87"></div></div></div>
+    </div>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-chip"><i class="fab fa-pinterest"></i>Pinterest</div>
+    <div class="tool-chip"><i class="fas fa-feather"></i>Tailwind</div>
+    <div class="tool-chip"><i class="fas fa-paint-brush"></i>Canva</div>
+    <div class="tool-chip"><i class="fab fa-wordpress"></i>WordPress</div>
+    <div class="tool-chip"><i class="fas fa-search"></i>Ahrefs</div>
+    <div class="tool-chip"><i class="fas fa-chart-line"></i>Google Analytics</div>
+    <div class="tool-chip"><i class="fas fa-pen-nib"></i>Yoast / RankMath</div>
+    <div class="tool-chip"><i class="fab fa-google"></i>Search Console</div>
+  </div>
+</section>
+
+<section id="experience">
+  <span class="section-tag">Work History</span>
+  <h2 class="section-title">My <span>Experience</span></h2>
+  <div class="timeline">
+    <div class="exp-item">
+      <span class="exp-tag">Pinterest Marketing</span>
+      <h4>Pinterest Manager — Pin Design & Strategy</h4>
+      <p>Built and managed Pinterest accounts from zero, designed high-CTR pins, set up keyword-rich boards, and ran Tailwind scheduling. Drove consistent monthly viewers and outbound traffic to blogs, affiliate offers, and digital products across niches like home decor, finance, lifestyle, and recipes.</p>
+    </div>
+    <div class="exp-item">
+      <span class="exp-tag">Blogging & SEO</span>
+      <h4>Niche Blog Manager & SEO Content Writer</h4>
+      <p>Launched and grew niche affiliate blogs end-to-end — keyword research, WordPress setup, on-page SEO, content writing, internal linking, and monetization through AdSense and affiliate programs. Built compounding organic traffic by combining search-intent content with Pinterest-driven distribution.</p>
+    </div>
+    <div class="exp-item">
+      <span class="exp-tag">Content Systems</span>
+      <h4>Content Strategist & Pinterest-to-Blog Funnel Builder</h4>
+      <p>Designed full content pipelines connecting Pinterest and blogs into one funnel. Built repeatable systems for pin batches, blog post publishing, descriptions, hashtags, and cross-platform repurposing — turning one piece of content into dozens of traffic-generating assets.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <span class="section-tag">What I Offer</span>
+  <h2 class="section-title">My <span>Services</span></h2>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon"><i class="fab fa-pinterest"></i></div><h4>Pinterest Account Setup</h4><p>Complete business account setup, keyword-optimized profile, branded boards, rich pins activation, and analytics setup — built from scratch and ready to grow from day one.</p></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-paint-brush"></i></div><h4>Pin Design & SEO</h4><p>High-CTR Pinterest pin designs in Canva with optimized titles, descriptions, and hashtags using proven Pinterest SEO formulas to maximize impressions and outbound clicks.</p></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-calendar-alt"></i></div><h4>Pinterest Management</h4><p>Daily pinning, fresh pin creation, Tailwind scheduling, board curation, and monthly analytics reports — fully managed Pinterest growth so you don't have to think about it.</p></div>
+    <div class="service-card"><div class="service-icon"><i class="fab fa-wordpress"></i></div><h4>Blog Setup & Design</h4><p>End-to-end blog launch on WordPress — niche selection, domain & hosting guidance, theme setup, branding, essential plugins, and SEO foundations built around a profitable monetization plan.</p></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-pen-nib"></i></div><h4>SEO Blog Writing</h4><p>Search-intent driven blog posts: keyword research, SEO-optimized articles, on-page optimization, internal linking, and meta tags — written to rank on Google and convert readers into traffic.</p></div>
+    <div class="service-card"><div class="service-icon"><i class="fas fa-rocket"></i></div><h4>Blog Growth & Monetization</h4><p>Pinterest-to-blog traffic funnels, on-page SEO, content strategy, and monetization roadmap — covering AdSense, affiliates, and digital products to turn pageviews into real revenue.</p></div>
+  </div>
+</section>
+
+<section id="education">
+  <span class="section-tag">Academic Background</span>
+  <h2 class="section-title">Education & <span>Certificates</span></h2>
+  <div class="edu-grid">
+    <div class="edu-card"><div class="edu-icon"><i class="fas fa-graduation-cap"></i></div><div><h5>Bachelor's Degree</h5><h4>Bachelor's in Computer Science / IT</h4></div></div>
+    <div class="edu-card"><div class="edu-icon"><i class="fas fa-laptop-code"></i></div><div><h5>Intermediate</h5><h4>ICS — Computer Science</h4></div></div>
+  </div>
+  <div class="cert-card">
+    <h4>Pinterest Marketing & Blogging Certification</h4>
+    <p>Professional training and hands-on certification in Pinterest marketing and blogging — covering pin design, Pinterest SEO, niche blog setup, SEO content writing, on-page optimization, WordPress management, affiliate marketing, and AdSense monetization, providing the foundation to deliver measurable traffic growth and passive income for clients.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <span class="section-tag">Get In Touch</span>
+  <h2 class="section-title">Let's Work <span>Together</span></h2>
+  <div class="contact-grid">
+    <a href="mailto:tayyabmajeedtayyabmajeed@gmail.com" class="contact-card">
+      <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+      <h5>Email Address</h5>
+      <p style="font-size:0.78rem;">tayyabmajeedtayyabmajeed@gmail.com</p>
+    </a>
+    <a href="https://wa.me/923042186991" target="_blank" class="contact-card">
+      <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+      <h5>WhatsApp</h5>
+      <p>+92 304 218 6991</p>
+    </a>
+    <a href="tel:+923042186991" class="contact-card">
+      <div class="contact-icon"><i class="fas fa-phone"></i></div>
+      <h5>Phone</h5>
+      <p>0304 218 6991</p>
+    </a>
+    <a href="#" class="contact-card">
+      <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+      <h5>Location</h5>
+      <p>Pakistan 🇵🇰</p>
+    </a>
+  </div>
+  <div class="cta-center">
+    <a href="mailto:tayyabmajeedtayyabmajeed@gmail.com" class="btn btn-primary">
+      <i class="fas fa-paper-plane"></i> Send Me a Message
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo">TM</div>
+      <div class="footer-brand-text">
+        <h4>Tayyab Majeed</h4>
+        <p>PINTEREST & BLOGGING</p>
+      </div>
+    </div>
+    <div class="footer-social">
+      <a href="https://wa.me/923042186991" target="_blank" class="social-link" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="mailto:tayyabmajeedtayyabmajeed@gmail.com" class="social-link" title="Email"><i class="fas fa-envelope"></i></a>
+      <a href="#" class="social-link" title="Pinterest"><i class="fab fa-pinterest"></i></a>
+      <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="social-link" title="Twitter / X"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Portfolio of Tayyab Majeed</p>
+    <p>© 2026 · All Rights Reserved</p>
+    <p class="made">Pinterest Marketing & Blogging Specialist · Pakistan 🇵🇰</p>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    document.getElementById('loader').classList.add('hide');
+  }, 1500);
+});
+
+var menuToggle = document.getElementById('menuToggle');
+var sidebar = document.getElementById('sidebar');
+var overlay = document.getElementById('sidebarOverlay');
+
+menuToggle.addEventListener('click', function(){
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+  var icon = this.querySelector('i');
+  if(sidebar.classList.contains('open')){
+    icon.className = 'fas fa-times';
+  } else {
+    icon.className = 'fas fa-bars';
+  }
+});
+
+overlay.addEventListener('click', function(){
+  sidebar.classList.remove('open');
+  overlay.classList.remove('show');
+  menuToggle.querySelector('i').className = 'fas fa-bars';
+});
+
+document.querySelectorAll('.sidebar-nav a').forEach(function(link){
+  link.addEventListener('click', function(){
+    if(window.innerWidth <= 768){
+      sidebar.classList.remove('open');
+      overlay.classList.remove('show');
+      menuToggle.querySelector('i').className = 'fas fa-bars';
+    }
+  });
+});
+
+var skillFills = document.querySelectorAll('.skill-fill');
+var skillObserver = new IntersectionObserver(function(entries){
+  entries.forEach(function(entry){
+    if(entry.isIntersecting){
+      var w = entry.target.getAttribute('data-width');
+      entry.target.style.width = w + '%';
+      skillObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+skillFills.forEach(function(el){ skillObserver.observe(el); });
+
+var sections = document.querySelectorAll('section[id]');
+var navLinks = document.querySelectorAll('.sidebar-nav a');
+
+window.addEventListener('scroll', function(){
+  var current = '';
+  sections.forEach(function(section){
+    var top = section.offsetTop - 150;
+    if(window.scrollY >= top){
+      current = section.getAttribute('id');
+    }
+  });
+  navLinks.forEach(function(link){
+    link.classList.remove('active');
+    if(link.getAttribute('href') === '#' + current){
+      link.classList.add('active');
+    }
+  });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(function(link){
+  link.addEventListener('click', function(e){
+    var href = this.getAttribute('href');
+    if(href && href.length > 1 && href.startsWith('#')){
+      var target = document.querySelector(href);
+      if(target){
+        e.preventDefault();
+        var top = target.offsetTop - 30;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>
